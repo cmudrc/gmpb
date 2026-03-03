@@ -55,6 +55,9 @@ gmpb = ["py.typed"]
 [tool.pytest.ini_options]
 addopts = "-q"
 testpaths = ["tests"]
+markers = [
+  "upstream: tests that require EDOLAB Octave-generated oracle artifacts",
+]
 
 [tool.ruff]
 line-length = 100

@@ -9,10 +9,12 @@ TWINE ?= $(PYTHON) -m twine
 UV ?= $(if $(wildcard .venv/bin/uv),.venv/bin/uv,uv)
 REPRO_PYTHON ?= $(shell cat .python-version 2>/dev/null || echo 3.12.12)
 REPRO_EXTRAS ?= dev
+EDOLAB_SHA_FILE ?= tests/upstream/EDOLAB_SHA.txt
 
 .PHONY: help check-python check-uv dev install-dev repro lock \
 	lint fmt fmt-check type test qa coverage docstrings-check \
 	run-example docs docs-build docs-check docs-linkcheck \
+	test-upstream-compat \
 	release-check ci clean
 
 help:
@@ -22,6 +24,7 @@ help:
 	@echo "  lock             Regenerate uv.lock."
 	@echo "  test             Run the pytest suite."
 	@echo "  qa               Run lint, fmt-check, type, and test."
+	@echo "  test-upstream-compat  Run the EDOLAB Octave compatibility check."
 	@echo "  run-example      Execute the bundled example script."
 	@echo "  docs             Build the HTML docs."
 	@echo "  ci               Run the main local CI checks."
@@ -57,13 +60,13 @@ type: check-python
 	$(MYPY) src
 
 test: check-python
-	PYTHONPATH=src $(PYTEST) -q
+	PYTHONPATH=src $(PYTEST) -q -m "not upstream"
 
 qa: lint fmt-check type test
 
 coverage: check-python
 	mkdir -p artifacts/coverage
-	PYTHONPATH=src $(PYTEST) --cov=src/gmpb --cov-report=term --cov-report=json:artifacts/coverage/coverage.json -q
+	PYTHONPATH=src $(PYTEST) --cov=src/gmpb --cov-report=term --cov-report=json:artifacts/coverage/coverage.json -q -m "not upstream"
 	$(PYTHON) scripts/check_coverage_thresholds.py --coverage-json artifacts/coverage/coverage.json
 
 docstrings-check: check-python
@@ -82,6 +85,19 @@ docs-linkcheck: check-python
 	PYTHONPATH=src $(SPHINX) -b linkcheck docs docs/_build/linkcheck -W --keep-going -E
 
 docs: docs-build
+
+test-upstream-compat: check-python
+	@command -v octave >/dev/null 2>&1 || (echo "Octave is required for test-upstream-compat."; exit 1)
+	@test -d _edolab || (echo "_edolab checkout is missing. Clone https://github.com/EvoMindLab/EDOLAB.git into ./_edolab first."; exit 1)
+	@PINNED_SHA="$$(tr -d '\n' < $(EDOLAB_SHA_FILE))"; \
+	CURRENT_SHA="$$(git -C _edolab rev-parse HEAD 2>/dev/null)"; \
+	if [ "$$CURRENT_SHA" != "$$PINNED_SHA" ]; then \
+		echo "_edolab is at $$CURRENT_SHA but $(EDOLAB_SHA_FILE) requires $$PINNED_SHA."; \
+		exit 1; \
+	fi
+	rm -rf artifacts/edolab_compat
+	octave --quiet --eval "pkg load statistics; addpath(fullfile(pwd, 'tests', 'upstream', 'octave')); run_gmpb_ref"
+	GMPB_UPSTREAM_COMPAT_REQUIRED=1 PYTHONPATH=src $(PYTEST) -q -m upstream tests/upstream/test_against_edolab.py
 
 release-check: check-python
 	rm -rf build dist

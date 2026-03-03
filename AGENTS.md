@@ -54,6 +54,8 @@ merging.
   implementation.
 - Keep the batch stepping semantics and reflect behavior stable unless the API
   version changes.
+- EDOLAB may be used only as an external oracle for the upstream compatibility
+  test harness. Do not vendor EDOLAB or port logic from it into `src/gmpb`.
 
 ## Keep This File Up To Date
 

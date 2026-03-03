@@ -193,6 +193,7 @@ cython_debug/
 
 # Project-local generated artifacts
 artifacts/
+_edolab/
 
 # PyPI configuration file
 .pypirc

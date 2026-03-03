@@ -1,0 +1,41 @@
+name: Upstream Octave Compat
+
+on:
+  pull_request:
+  workflow_dispatch:
+
+jobs:
+  compare-edolab-octave:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v4
+
+      - name: Read pinned EDOLAB SHA
+        id: edolab-sha
+        run: echo "sha=$(cat tests/upstream/EDOLAB_SHA.txt)" >> "$GITHUB_OUTPUT"
+
+      - name: Install Octave
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y octave octave-statistics
+
+      - name: Check out EDOLAB
+        run: |
+          git clone https://github.com/EvoMindLab/EDOLAB.git _edolab
+          cd _edolab
+          git checkout "${{ steps.edolab-sha.outputs.sha }}"
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Install dependencies
+        run: |
+          python -m pip install --upgrade pip
+          pip install -e ".[dev]"
+
+      - name: Run upstream compatibility check
+        run: make test-upstream-compat
