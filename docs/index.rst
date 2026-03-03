@@ -1,9 +1,8 @@
-drc-python-template
-===================
+gmpb
+====
 
-`drc-python-template` is a reusable baseline for typed Python
-packages. It keeps the starting point small while still shipping the same core
-developer ergonomics used in the sibling design research repositories.
+`gmpb` is a clean-room Python implementation of the Generalized Moving Peaks
+Benchmark for dynamic maximization experiments.
 
 .. toctree::
    :maxdepth: 2

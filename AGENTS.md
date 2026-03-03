@@ -2,10 +2,9 @@
 
 ## Purpose
 
-This repository is a reusable Python 3.12+ package template for small,
-well-tested libraries. Keep changes focused, keep the public API intentional,
-and prefer standard-library solutions unless a third-party dependency clearly
-improves the maintenance story.
+This repository is a reusable Python 3.10+ implementation of the Generalized
+Moving Peaks Benchmark (GMPB). Keep changes focused, preserve deterministic
+behavior under fixed seeds, and keep the public API intentional.
 
 ## Setup
 
@@ -39,7 +38,8 @@ merging.
 ## Public Vs Private Boundaries
 
 - The supported public surface is whatever is re-exported from
-  `src/drc_python_template/__init__.py`.
+  `src/gmpb/__init__.py`, plus the metrics helpers exported from
+  `src/gmpb/metrics.py`.
 - Prefer adding new public behavior to stable top-level modules before creating
   deeper internal package trees.
 - If you add internal helper modules later, prefix them with `_` and keep them
@@ -50,7 +50,10 @@ merging.
 - Keep tests deterministic and offline by default.
 - Update tests, docs, and examples alongside behavior changes.
 - Avoid broad dependency growth in the base install.
-- Keep this template easy to fork: simple defaults beat clever abstractions.
+- Preserve clean-room development: do not consult or copy the MATLAB/Octave
+  implementation.
+- Keep the batch stepping semantics and reflect behavior stable unless the API
+  version changes.
 
 ## Keep This File Up To Date
 

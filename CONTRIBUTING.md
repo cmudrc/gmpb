@@ -45,7 +45,7 @@ pre-commit run --all-files
 
 ## Code Style
 
-- Python 3.12+ target
+- Python 3.10+ target
 - Ruff for linting and formatting
 - Mypy for type checking
 - Pytest for tests

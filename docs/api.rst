@@ -1,7 +1,12 @@
 API Reference
 =============
 
-.. automodule:: drc_python_template
+.. automodule:: gmpb
+   :members:
+   :undoc-members:
+   :show-inheritance:
+
+.. automodule:: gmpb.metrics
    :members:
    :undoc-members:
    :show-inheritance:

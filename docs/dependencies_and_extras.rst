@@ -1,7 +1,9 @@
 Dependencies And Extras
 =======================
 
-The base install intentionally has no required runtime dependencies.
+The base install intentionally keeps runtime dependencies small:
+
+- `numpy`
 
 The `dev` extra installs the local contributor toolchain:
 
@@ -21,3 +23,9 @@ Install it with:
 .. code-block:: bash
 
    pip install -e ".[dev]"
+
+The `viz` extra installs plotting support for the optional 2-D example:
+
+.. code-block:: bash
+
+   pip install -e ".[viz]"

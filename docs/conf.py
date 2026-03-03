@@ -1,4 +1,4 @@
-"""Sphinx configuration for the template documentation."""
+"""Sphinx configuration for the GMPB documentation."""
 
 from __future__ import annotations
 
@@ -8,9 +8,9 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "src"))
 
-project = "drc-python-template"
-copyright = "2026, drc-python-template contributors"
-author = "drc-python-template contributors"
+project = "gmpb"
+copyright = "2026, gmpb contributors"
+author = "gmpb contributors"
 
 extensions = [
     "sphinx.ext.autodoc",

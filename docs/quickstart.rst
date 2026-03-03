@@ -1,7 +1,7 @@
 Quickstart
 ==========
 
-This template targets Python 3.12+ and assumes a standard `src/` layout.
+This project targets Python 3.10+ and uses a standard `src/` layout.
 
 Local development setup:
 

@@ -2,15 +2,12 @@
 
 from __future__ import annotations
 
-import drc_python_template as package
+import gmpb as package
+from gmpb.metrics import end_of_env_error, offline_error
 
 
 def test_public_exports_match_the_curated_api() -> None:
     """Keep the top-level exports explicit and stable."""
-
-    assert package.__all__ == [
-        "ProjectBlueprint",
-        "build_default_blueprint",
-        "describe_project",
-        "normalize_package_name",
-    ]
+    assert package.__all__ == ["GMPB", "GMPBConfig"]
+    assert callable(offline_error)
+    assert callable(end_of_env_error)
